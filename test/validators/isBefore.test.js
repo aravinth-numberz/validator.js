@@ -116,4 +116,27 @@ describe('isBefore', () => {
       });
     });
   });
+
+  it('should handle edge cases with null dates', () => {
+    // Test case where original date is invalid (toDate returns null)
+    test({
+      validator: 'isBefore',
+      args: ['2011-08-03'],
+      invalid: ['invalid date', 'not a date', ''],
+    });
+
+    // Test case where comparison date is invalid (toDate returns null)
+    test({
+      validator: 'isBefore',
+      args: ['invalid comparison date'],
+      invalid: ['2015-09-17', '2011-08-03'],
+    });
+
+    // Test case where both dates are invalid
+    test({
+      validator: 'isBefore',
+      args: ['invalid comparison date'],
+      invalid: ['invalid date'],
+    });
+  });
 });
